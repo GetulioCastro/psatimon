@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Paróquia Santo Antonio</title>
+  <link rel="icon" type="image/x-icon"
+        href="img/identidade/psa.ico">
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
@@ -18,31 +20,7 @@
       <a href="#inicio">Início</a>
       <a href="#missas">Missas</a>
       <a href="#comunidades">Comunidades</a>
-      <div class="nav-dropdown">
-        <a href="#pastorais" class="dropdown-toggle">Pastorais e Movimentos</a>
-        <ul class="dropdown-menu">
-          <li><a href="#pastorais">Catequese (Coord. Valéria)</a></li>
-          <li><a href="#pastorais">Liturgia (Coord. Edésio Silva)</a></li>
-          <li><a href="#pastorais">Dízimo (Coord. Cilistina Assunção)</a></li>
-          <li><a href="#pastorais">Terço dos Homens (Coord. Doglas Vilanova)</a></li>
-          <li><a href="#pastorais">Terço da Libertação (Coord. Auxiliadora)</a></li>
-          <li><a href="#pastorais">Grupo da Caridade e Mãe Rainha (Coord. Socorrinha)</a></li>
-          <li><a href="#pastorais">Ministério de Música (Coord. Rodrigo Mariano)</a></li>
-          <li><a href="#pastorais">Pastoral Familiar (Coord. Bonfim e Francineide)</a></li>
-          <li><a href="#pastorais">Grupo de Oração e Conselho de Leigos (Coord. Neuza)</a></li>
-          <li><a href="#pastorais">Pastoral da Mulher (Coord. Rosarinha)</a></li>
-          <li><a href="#pastorais">Pastoral do Batismo (Coord. Iranaldo)</a></li>
-          <li><a href="#pastorais">Coroinhas (Coord. Vitória)</a></li>
-          <li><a href="#pastorais">Apostolado da Oração (Coord. Suzana)</a></li>
-          <li><a href="#pastorais">EJC (Coord. Henrique Viana)</a></li>
-          <li><a href="#pastorais">ECC (Coord. Gian e Josilene)</a></li>
-          <li><a href="#pastorais">Grupo São José (Coord. Janiele)</a></li>
-          <li><a href="#pastorais">Clube das Mães (Coord. Francisca Alencar)</a></li>
-          <li><a href="#pastorais">Ministros da Eucaristia e Legião de Maria (Coord. Francisca das Graças)</a></li>
-          <li><a href="#pastorais">PASCOM (Coord. Beatriz)</a></li>
-          <li><a href="#pastorais">Secretária Paroquial (Cruzinha Paixão)</a></li>
-        </ul>
-      </div>
+      <button type="button" class="nav-btn" id="openPastoraisModal">Pastorais e Movimentos</button>
       <a href="#recados">Recados</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -85,39 +63,59 @@
       <p>Confira as celebrações da paróquia</p>
       <div class="title-underline"></div>
     </div>
-    <p class="missas-notice">
-      Os horários das celebrações estão em atualização. As informações
-      confirmadas serão publicadas nesta página e também comunicadas
-      durante as celebrações.
-    </p>
-    <div class="missas-grid">
-      <div class="missa-card">
-        <h3>Domingo</h3>
-        <span class="missa-status">Em atualização</span>
-      </div>
-      <div class="missa-card">
-        <h3>Segunda</h3>
-        <span class="missa-status">Em atualização</span>
-      </div>
-      <div class="missa-card">
-        <h3>Terça</h3>
-        <span class="missa-status">Em atualização</span>
-      </div>
-      <div class="missa-card">
-        <h3>Quarta</h3>
-        <span class="missa-status">Em atualização</span>
-      </div>
-      <div class="missa-card">
-        <h3>Quinta</h3>
-        <span class="missa-status">Em atualização</span>
-      </div>
-      <div class="missa-card">
-        <h3>Sexta</h3>
-        <span class="missa-status">Em atualização</span>
-      </div>
-      <div class="missa-card">
-        <h3>Sábado</h3>
-        <span class="missa-status">Em atualização</span>
+    <div class="missas-panels">
+      <article class="missas-panel" aria-labelledby="missasSemanaisTitulo">
+        <h3 id="missasSemanaisTitulo">Missas Semanais</h3>
+        <ul class="missas-list">
+          <li>
+            <span class="missa-dia">Domingo</span>
+            <span class="missa-desc">Santa Missa</span>
+            <span class="missa-hora"><time datetime="08:00">8h</time> e <time datetime="18:00">18h</time></span>
+          </li>
+          <li>
+            <span class="missa-dia">Terça-feira</span>
+            <span class="missa-desc">Missa/Novena de Nossa Senhora do Perpétuo Socorro</span>
+            <span class="missa-hora"><time datetime="18:30">18h30</time></span>
+          </li>
+          <li>
+            <span class="missa-dia">Sexta-feira</span>
+            <span class="missa-desc">Santa Missa</span>
+            <span class="missa-hora"><time datetime="18:30">18h30</time></span>
+          </li>
+        </ul>
+      </article>
+      <article class="missas-panel" aria-labelledby="celebracoesMensaisTitulo">
+        <h3 id="celebracoesMensaisTitulo">Celebrações Mensais</h3>
+        <ul class="missas-list">
+          <li>
+            <span class="missa-dia">1ª sexta-feira do mês</span>
+            <span class="missa-desc">Sagrado Coração de Jesus</span>
+            <span class="missa-hora"><time datetime="18:30">18h30</time></span>
+          </li>
+          <li>
+            <span class="missa-dia">Dia 13 de cada mês</span>
+            <span class="missa-desc">Missa Votiva à Santo Antonio e N.Sra. de Fátima</span>
+            <span class="missa-hora"><time datetime="12:00">12h00</time></span>
+          </li>
+          <li>
+            <span class="missa-dia">Dia 18 de cada mês</span>
+            <span class="missa-desc">Renovação da Aliança de Amor "Mãe Rainha"</span>
+            <span class="missa-hora"><time datetime="18:30">18h30</time></span>
+          </li>
+          <li>
+            <span class="missa-dia">Dia 19 de cada mês</span>
+            <span class="missa-desc">Missa Votiva de São José e Divino Pai Eterno</span>
+            <span class="missa-hora"><time datetime="18:30">18h30</time></span>
+          </li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="missas-cartazes">
+      <h3>Cartazes informativos</h3>
+      <div class="missas-cartazes-grid">
+        <img src="img/eventos/missa01.png" alt="Cartaz informativo de Santa Missa — horários" loading="lazy">
+        <img src="img/eventos/missa02.png" alt="Cartaz informativo de Missas Votivas — horários" loading="lazy">
       </div>
     </div>
   </div>
@@ -139,9 +137,12 @@
         <div class="comunidade-body">
           <h3>Igreja Matriz Santo Antônio</h3>
           <ul class="comunidade-info">
-            <li><span>Endereço</span> Em atualização</li>
-            <li><span>Celebrações</span> Em atualização</li>
-            <li><span>Eventos</span> Em atualização</li>
+            <li><span>Endereço</span>Av. Brasil, 322, B. Santo Antônio, Timon-MA</li>
+            <li><span>Missas</span>Dom., 8h e 18h; Ter. e Sex. 18h30</li>
+            <li>
+              <span>Eventos</span>
+              <a href="#acontecimentos">Eventos</a>
+            </li>
           </ul>
         </div>
       </article>
@@ -153,8 +154,8 @@
         <div class="comunidade-body">
           <h3>Comunidade São Mateus</h3>
           <ul class="comunidade-info">
-            <li><span>Endereço</span> Em atualização</li>
-            <li><span>Celebrações</span> Em atualização</li>
+            <li><span>Endereço</span>Rua Uirapuru, 400, B. Mateuzinho, Timon-MA</li>
+            <li><span>Missas/Celebrações</span>Aos sábados às 18h30</li>
             <li><span>Eventos</span> Em atualização</li>
           </ul>
         </div>
@@ -167,8 +168,8 @@
         <div class="comunidade-body">
           <h3>Comunidade Santa Terezinha</h3>
           <ul class="comunidade-info">
-            <li><span>Endereço</span> Em atualização</li>
-            <li><span>Celebrações</span> Em atualização</li>
+            <li><span>Endereço</span>Av. Belo Horizonte, s/n,Timon-MA</li>
+            <li><span>Missas/Celebrações</span> Em atualização</li>
             <li><span>Eventos</span> Em atualização</li>
           </ul>
         </div>
@@ -181,8 +182,8 @@
         <div class="comunidade-body">
           <h3>Comunidade Sagrada Família</h3>
           <ul class="comunidade-info">
-            <li><span>Endereço</span> Em atualização</li>
-            <li><span>Celebrações</span> Em atualização</li>
+            <li><span>Endereço</span>Rua 16, 2936, B. São Marcos, Timon-MA</li>
+            <li><span>Missa/Celebrações</span>Todos os sábados às 18h30</li>
             <li><span>Eventos</span> Em atualização</li>
           </ul>
         </div>
@@ -195,9 +196,9 @@
         <div class="comunidade-body">
           <h3>Comunidade São João Batista</h3>
           <ul class="comunidade-info">
-            <li><span>Endereço</span> Em atualização</li>
-            <li><span>Celebrações</span> Em atualização</li>
-            <li><span>Eventos</span> Em atualização</li>
+            <li><span>Endereço</span>Rua São João, 328, B. Mangueira, Timon-MA</li>
+            <li><span>Missas</span>2o e 4o Dom às 6h30</li>
+            <li><span>Celebrações</span>1o e 3o Sáb. às 18h30</li>
           </ul>
         </div>
       </article>
@@ -213,9 +214,8 @@
       <div class="title-underline"></div>
     </div>
     <article class="palavra-card">
-      <div class="palavra-photo" role="img" aria-label="Fotografia do sacerdote — em atualização">
-        <span class="palavra-photo-glyph" aria-hidden="true">&#128100;</span>
-        <small>Fotografia em atualização</small>
+      <div class="palavra-photo">
+        <img src="img/identidade/Sacerdote em Vestes Litúrgicas Douradas.png" alt="Pe. Ribamar — Palavra do Pároco" loading="lazy">
       </div>
       <div class="palavra-content">
         <span class="palavra-badge">Conteúdo em preparação</span>
@@ -242,58 +242,82 @@
   </div>
 </section>
 
-<section id="pastorais">
+<section id="acontecimentos">
   <div class="container">
     <div class="section-title">
-      <h2>Pastorais e Movimentos</h2>
-      <p>Conheça nossos grupos e encontre o seu lugar</p>
+      <h2>Principais Acontecimentos da Paróquia Santo Antônio</h2>
+      <p>Confira as próximas campanhas e celebrações da nossa comunidade</p>
       <div class="title-underline"></div>
     </div>
-    <div class="pastorais-grid" id="pastoraisGrid">
-      <div class="pastoral-card">
-        <div class="pastoral-icon bg-soft-blue">&#9997;</div>
-        <h3>Catequese</h3>
-        <p>Coordenadora: Valéria</p>
+    <div class="acontecimentos-grid">
+
+      <article class="acontecimento-card">
+        <div class="acontecimento-media">
+          <img src="img/eventos/dia-missionario.png" alt="Cartaz do Dia Missionário da Paróquia Santo Antônio — 29 de novembro de 2026" loading="lazy">
+        </div>
+        <div class="acontecimento-body">
+          <time class="acontecimento-data" datetime="2026-11-29">29/11/2026</time>
+          <h3>Dia Missionário da Paróquia Santo Antônio</h3>
+          <ul class="acontecimento-info">
+            <li><strong>Local:</strong> Auditório Paroquial</li>
+            <li><strong>Início:</strong> 8h</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="acontecimento-card">
+        <div class="acontecimento-media">
+          <img src="img/eventos/doe-sangue.png" alt="Cartaz da Campanha de Doação de Sangue — 5 de dezembro de 2026" loading="lazy">
+        </div>
+        <div class="acontecimento-body">
+          <time class="acontecimento-data" datetime="2026-12-05">05/12/2026</time>
+          <h3>Campanha de Doação de Sangue</h3>
+          <ul class="acontecimento-info">
+            <li><strong>Local:</strong> Escola Padre Fábio</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="acontecimento-card">
+        <div class="acontecimento-media">
+          <img src="img/eventos/bazar-solidario.jpeg" alt="Cartaz do Bazar da Caridade — Natal Sem Fome — 06 de dezembro" loading="lazy">
+        </div>
+        <div class="acontecimento-body">
+          <time class="acontecimento-data" datetime="2026-12-06">06/12/2026</time>
+          <h3>Bazar da Caridade — em prol do Natal sem Fome</h3>
+        </div>
+      </article>
+
+      <article class="acontecimento-card">
+        <div class="acontecimento-media">
+          <img src="img/eventos/curso-noivos.png" alt="Cartaz do Curso de Noivos — 16, 17 e 18 de dezembro de 2026" loading="lazy">
+        </div>
+        <div class="acontecimento-body">
+          <time class="acontecimento-data" datetime="2026-12-16">16, 17 e 18/12/2026</time>
+          <h3>Curso de Noivos</h3>
+          <ul class="acontecimento-info">
+            <li><strong>Inscrições:</strong> consultar a Secretaria da Paróquia.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="cimento">
+  <div class="container">
+    <div class="section-title">
+      <h2>Campanha de Doação de Cimento</h2>
+      <p>Nossa Paróquia está em obras para melhor acolher sua comunidade paroquial. Seja um doador!</p>
+      <div class="title-underline"></div>
+    </div>
+    <div class="cimento-grid">
+      <div class="cimento-card">
+        <img src="img/eventos/doe-cimento.png" alt="Cartaz da Campanha do Cimento — doe 1 saco de cimento ou o valor para a conclusão da obra" loading="lazy">
       </div>
-      <div class="pastoral-card">
-        <div class="pastoral-icon bg-soft-peach">&#9992;</div>
-        <h3>Dízimo</h3>
-        <p>Coordenadora: Cilistina Assunção</p>
-      </div>
-      <div class="pastoral-card">
-        <div class="pastoral-icon bg-soft-pink">&#10084;</div>
-        <h3>Pastoral Familiar</h3>
-        <p>Coordenadores: Bonfim e Francineide</p>
-      </div>
-      <div class="pastoral-card">
-        <div class="pastoral-icon bg-soft-lavender">&#9792;</div>
-        <h3>Pastoral da Mulher</h3>
-        <p>Coordenadora: Rosarinha</p>
-      </div>
-      <div class="pastoral-card">
-        <div class="pastoral-icon bg-soft-mint">&#9875;</div>
-        <h3>Pastoral do Batismo</h3>
-        <p>Coordenador: Iranaldo</p>
-      </div>
-      <div class="pastoral-card">
-        <div class="pastoral-icon bg-soft-yellow">&#9883;</div>
-        <h3>Apostolado da Oração</h3>
-        <p>Coordenadora: Suzana</p>
-      </div>
-      <div class="pastoral-card">
-        <div class="pastoral-icon bg-soft-blue">&#127793;</div>
-        <h3>ECC</h3>
-        <p>Coordenadores: Gian e Josilene</p>
-      </div>
-      <div class="pastoral-card">
-        <div class="pastoral-icon bg-soft-pink">&#9829;</div>
-        <h3>Clube das Mães</h3>
-        <p>Coordenadora: Francisca Alencar</p>
-      </div>
-      <div class="pastoral-card">
-        <div class="pastoral-icon bg-soft-lavender">&#9768;</div>
-        <h3>Ministros da Eucaristia e Legião de Maria</h3>
-        <p>Coordenadora: Francisca das Graças</p>
+      <div class="cimento-card">
+        <img src="img/eventos/como-doar-cimento.png" alt="Cartaz Como fazer sua contribuição — compra do saco de cimento ou Pix para a paróquia" loading="lazy">
       </div>
     </div>
   </div>
@@ -302,21 +326,50 @@
 <section class="recados" id="recados">
   <div class="container">
     <div class="section-title">
-      <h2>Recados para a Secretária</h2>
-      <p>Informações de contato da nossa secretaria</p>
+      <h2>Secretaria da Paróquia</h2>
+      <p>Canais oficiais de atendimento</p>
       <div class="title-underline"></div>
     </div>
     <div class="recados-wrapper">
       <div class="recados-info">
         <h3>Estamos aqui por você</h3>
         <p>
-          Informações de atendimento da nossa secretaria paroquial.
-          Os canais de contato estão em atualização e o envio de
-          recados pela página está temporariamente indisponível.
+          Informações oficiais de atendimento da nossa secretaria paroquial.
+          Fale conosco por telefone ou WhatsApp ou visite-nos no endereço
+          da paróquia.
         </p>
-        <div class="contact-item">&#128222; Telefone: em atualização</div>
-        <div class="contact-item">&#9993; E-mail: em atualização</div>
-        <div class="contact-item">&#128205; Endereço: em atualização</div>
+        <div class="contact-item">
+          &#128222; Telefone/WhatsApp:
+          <a href="tel:+5586981165083">(86) 9 8116-5083</a>
+          <a href="https://wa.me/5586981165083" target="_blank" rel="noopener noreferrer">(WhatsApp)</a>
+        </div>
+        <div class="contact-item">
+          &#128205; Endereço:
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Brasil%2C%20n%C2%B0%20322%2C%20Bairro%20Santo%20Ant%C3%B4nio%2C%20Timon%20-%20MA"
+             target="_blank" rel="noopener noreferrer">Av. Brasil, nº 322, Bairro Santo Antônio, Timon - MA</a>
+        </div>
+        <div class="contact-item">&#128337; Horário: Terça-feira a domingo, das 15h às 20h</div>
+
+        <div class="social-block">
+          <p class="social-title">Acompanhe a paróquia</p>
+          <div class="social-links">
+            <a class="social-link" href="https://www.instagram.com/psa_timon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Paróquia Santo Antônio (abre em nova aba)">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2m0-2.2C8.7 0 8.3 0 7 .1 5.7.2 4.8.4 4 .7c-.8.3-1.5.8-2.2 1.4C1.1 2.8.7 3.5.4 4.3.1 5.1-.1 6 .0 7.3-.1 8.6 0 9 0 12s0 3.4.1 4.7c.1 1.3.3 2.2.6 3 .3.8.8 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6C8.6 24 9 24 12 24s3.4 0 4.7-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.8 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-4.7s0-3.4-.1-4.7c-.1-1.3-.3-2.2-.6-3-.3-.8-.8-1.5-1.4-2.2C21.2 1.1 20.5.7 19.7.4 18.9.1 18-.1 16.7 0 15.4-.1 15 0 12 0z"/>
+                <path fill="currentColor" d="M12 5.8A6.2 6.2 0 1 0 18.2 12 6.2 6.2 0 0 0 12 5.8zm0 10.2A4 4 0 1 1 16 12a4 4 0 0 1-4 4z"/>
+                <circle fill="currentColor" cx="18.4" cy="5.6" r="1.4"/>
+              </svg>
+              <span>Instagram</span>
+            </a>
+            <a class="social-link" href="https://www.facebook.com/psatimon" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Paróquia Santo Antônio (abre em nova aba)">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/>
+              </svg>
+              <span>Facebook</span>
+            </a>
+          </div>
+        </div>
+
         <div style="margin-top:25px;padding:20px;background:var(--pergaminho);border-radius:16px;border:1px solid var(--borda);">
           <p style="font-style:italic;color:var(--marrom-escuro);font-size:0.95rem;">
             &#10077; Deus ouve a oração de todos os corações sinceros. &#10078;
@@ -357,6 +410,41 @@
     </div>
   </div>
 </section>
+
+<div class="modal" id="modalPastorais" hidden>
+  <div class="modal-overlay" data-modal-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalPastoraisTitulo" tabindex="-1">
+    <div class="modal-head">
+      <img class="modal-logo" src="img/identidade/brasao-paroquia-transparente.png" alt="Brasão da Paróquia Santo Antônio de Timon">
+      <img class="modal-logo" src="img/identidade/logomarca-paroquia-transparente.png" alt="Logomarca da Paróquia Santo Antônio de Timon — Diocese de Camas Ma">
+    </div>
+    <h2 id="modalPastoraisTitulo">Estas são nossas Pastorais e Movimentos</h2>
+    <p class="modal-lead">Peça informações com a Secretaria da Paróquia, faça uma visita e venha fazer parte da nossa família paroquial.</p>
+    <ul class="modal-list">
+      <li>Catequese (Coord. Valéria)</li>
+      <li>Liturgia (Coord. Edésio Silva)</li>
+      <li>Dízimo (Coord. Cilistina Assunção)</li>
+      <li>Terço dos Homens (Coord. Doglas Vilanova)</li>
+      <li>Terço da Libertação (Coord. Auxiliadora)</li>
+      <li>Grupo da Caridade e Mãe Rainha (Coord. Socorrinha)</li>
+      <li>Ministério de Música (Coord. Rodrigo Mariano)</li>
+      <li>Pastoral Familiar (Coord. Bonfim e Francineide)</li>
+      <li>Grupo de Oração e Conselho de Leigos (Coord. Neuza)</li>
+      <li>Pastoral da Mulher (Coord. Rosarinha)</li>
+      <li>Pastoral do Batismo (Coord. Iranaldo)</li>
+      <li>Coroinhas (Coord. Vitória)</li>
+      <li>Apostolado da Oração (Coord. Suzana)</li>
+      <li>EJC (Coord. Henrique Viana)</li>
+      <li>ECC (Coord. Gian e Josilene)</li>
+      <li>Grupo São José (Coord. Janiele)</li>
+      <li>Clube das Mães (Coord. Francisca Alencar)</li>
+      <li>Ministros da Eucaristia e Legião de Maria (Coord. Francisca das Graças)</li>
+      <li>PASCOM (Coord. Beatriz)</li>
+      <li>Secretária Paroquial (Cruzinha Paixão)</li>
+    </ul>
+    <button type="button" class="modal-close" data-modal-close aria-label="Fechar janela">&times;</button>
+  </div>
+</div>
 
 <footer id="contato">
   <div class="container">
@@ -411,17 +499,66 @@
     link.addEventListener('click', () => navMenu.classList.remove('open'));
   });
 
-  const navDropdown = document.querySelector('.nav-dropdown');
-  const dropdownToggle = document.querySelector('.dropdown-toggle');
-  
-  if (dropdownToggle) {
-    dropdownToggle.addEventListener('click', (e) => {
-      if (window.innerWidth <= 768) {
-        e.preventDefault();
-        navDropdown.classList.toggle('open');
-      }
-    });
+  // ===== Modal de Pastorais e Movimentos =====
+  const modal = document.getElementById('modalPastorais');
+  const openBtn = document.getElementById('openPastoraisModal');
+  const modalPanel = modal.querySelector('.modal-panel');
+  const focusableSelector = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+  let lastFocused = null;
+
+  function openModal() {
+    lastFocused = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    navMenu.classList.remove('open'); // garante coerência com o menu mobile
+    modalPanel.focus();
   }
+
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocused && typeof lastFocused.focus === 'function') {
+      lastFocused.focus();
+    }
+  }
+
+  openBtn.addEventListener('click', openModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target.matches('[data-modal-close]')) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (modal.hidden) return;
+
+    if (e.key === 'Escape') {
+      closeModal();
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusables = Array.from(modalPanel.querySelectorAll(focusableSelector))
+        .filter(el => el.offsetParent !== null);
+      if (focusables.length === 0) {
+        e.preventDefault();
+        modalPanel.focus();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === modalPanel)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      } else if (!modalPanel.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
 
   const header = document.getElementById('header');
   window.addEventListener('scroll', () => {
