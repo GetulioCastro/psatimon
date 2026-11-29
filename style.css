@@ -134,7 +134,8 @@
       margin-top: 80px;
       position: relative;
       overflow: hidden;
-      height: 500px;
+      /* 12D: altura ampliada para ganhar ~30px laterais na foto do 1º slide */
+      height: 580px;
       border-radius: 0 0 40px 40px;
     }
 
@@ -157,6 +158,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    /* 12C: exibe a Igreja Matriz por inteiro, sem cortar torre, cruz ou fachada */
+    .carousel-slide:first-child {
+      background-size: contain;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-color: var(--marfim);
     }
 
     .carousel-slide.active {
@@ -365,6 +374,62 @@
 
     .acontecimento-info strong {
       color: var(--marrom-escuro);
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 20px;
+    }
+
+    .galeria-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 150px;
+      padding: 20px;
+      background: var(--pergaminho);
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .galeria-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 35px var(--sombra);
+    }
+
+    .galeria-card h3 {
+      color: var(--marrom-escuro);
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .galeria-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--marrom-escuro);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--dourado);
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+
+    .galeria-link:hover,
+    .galeria-link:focus-visible {
+      color: var(--dourado);
+    }
+
+    .galeria-icone {
+      color: var(--dourado);
+      font-size: 1rem;
+      line-height: 1;
     }
 
     .cimento-grid {
@@ -584,6 +649,20 @@
     .comunidade-info li span {
       color: var(--marrom-escuro);
       font-weight: 600;
+    }
+
+    .comunidade-info a {
+      color: var(--marrom-escuro);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--dourado);
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+
+    .comunidade-info a:hover,
+    .comunidade-info a:focus-visible {
+      color: var(--dourado);
     }
 
     .palavra-card {
@@ -1025,7 +1104,7 @@
       }
 
       .hero {
-        height: 350px;
+        height: 430px;
       }
 
       .slide-content h1 {
@@ -1090,6 +1169,10 @@
       }
 
       .acontecimentos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .galeria-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1160,7 +1243,7 @@
 
     @media (max-width: 480px) {
       .hero {
-        height: 280px;
+        height: 360px;
       }
 
       .carousel-btn {
