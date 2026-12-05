@@ -30,3 +30,9 @@ Thumbs.db
 *.exe
 *.pdb
 
+# Build local e Cloudflare Workers
+dist/
+node_modules/
+.wrangler/
+.dev.vars
+
