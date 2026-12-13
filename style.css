@@ -911,18 +911,29 @@
     }
 
     /* ===== Links Úteis ===== */
+    /* O título fica fora da moldura; a moldura visual é a caixa dos botões. */
     .links-uteis {
-      background: var(--pergaminho);
-      padding: 40px;
-      border-radius: 20px;
-      box-shadow: 0 5px 25px rgba(0,0,0,0.08);
-      border: 1px solid var(--borda);
+      /* Cancela o padding vertical herdado de `section` para que o título
+         alinhe com o título da coluna ao lado. */
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
     }
 
     .links-uteis h3 {
       font-size: 1.5rem;
       color: var(--marrom-escuro);
-      margin-bottom: 15px;
+      margin-bottom: 18px;
+    }
+
+    .links-uteis-caixa {
+      background: var(--pergaminho);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+      border: 1px solid var(--borda);
     }
 
     .links-uteis-lista {
@@ -986,6 +997,58 @@
       color: var(--marrom-medio);
       font-size: 0.95rem;
       line-height: 1;
+    }
+
+    /* ===== Selos dos aplicativos de rádio (RadiosNet) ===== */
+    .link-util-apps {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .link-util-apps-texto {
+      margin: 0;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: var(--marrom-medio);
+    }
+
+    .link-util-apps-selos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .link-util-apps-selos a {
+      display: block;
+      line-height: 0;
+      border-radius: 6px;
+    }
+
+    .link-util-apps-selos a:focus-visible {
+      outline: 3px solid var(--dourado);
+      outline-offset: 3px;
+    }
+
+    .link-util-apps-selos img {
+      display: block;
+      width: auto;
+    }
+
+    /* Selos oficiais renderizados com 40px de arte — mínimo exigido pelas
+       diretrizes da Apple e do Google. O PNG do Google Play já traz o
+       clear space obrigatório da marca, por isso sua caixa é mais alta. */
+    .link-util-app-store img {
+      height: 40px;
+    }
+
+    .link-util-google-play img {
+      height: 52px;
     }
 
     /* ===== Modal de Pastorais e Movimentos ===== */
@@ -1185,7 +1248,7 @@
         gap: 30px;
       }
 
-      .links-uteis {
+      .links-uteis-caixa {
         padding: 25px;
       }
 
