@@ -13,7 +13,7 @@
 <header id="header">
   <div class="container header-inner">
     <div class="logo">Paróquia <span>Santo Antonio</span></div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
     <nav id="navMenu">
@@ -21,8 +21,8 @@
       <a href="#missas">Missas</a>
       <a href="#comunidades">Comunidades</a>
       <button type="button" class="nav-btn" id="openPastoraisModal">Pastorais e Movimentos</button>
-      <a href="#recados">Recados</a>
       <a href="#contato">Contato</a>
+      <a href="#links-uteis">Links Úteis</a>
     </nav>
   </div>
 </header>
@@ -263,7 +263,7 @@
         </p>
         <dl class="palavra-meta">
           <div>
-            <dt>Tíitulo:</dt>
+            <dt>Título:</dt>
             <dd>Dia Missionário</dd>
           </div>
           <div>
@@ -439,15 +439,15 @@
   </div>
 </section>
 
-<section class="recados" id="recados">
+<section class="secretaria" id="contato" aria-labelledby="secretariaTitulo">
   <div class="container">
     <div class="section-title">
-      <h2>Secretaria da Paróquia</h2>
+      <h2 id="secretariaTitulo">Secretaria da Paróquia</h2>
       <p>Canais oficiais de atendimento</p>
       <div class="title-underline"></div>
     </div>
-    <div class="recados-wrapper">
-      <div class="recados-info">
+    <div class="secretaria-wrapper">
+      <div class="secretaria-info">
         <h3>Estamos aqui por você</h3>
         <p>
           Informações oficiais de atendimento da nossa secretaria paroquial.
@@ -455,36 +455,22 @@
           da paróquia.
         </p>
         <div class="contact-item">
-          &#128222; Telefone/WhatsApp:
-          <a href="tel:+5586981165083">(86) 9 8116-5083</a>
+          <img class="contact-icon" src="img/contato/whatsapp.svg" alt="" width="20" height="20">
+          Telefone:
+          <a href="tel:+5586981165083">(86) 98116-5083</a>
           <a href="https://wa.me/5586981165083" target="_blank" rel="noopener noreferrer">(WhatsApp)</a>
+        </div>
+        <div class="contact-item">
+          <img class="contact-icon" src="img/contato/email.svg" alt="" width="20" height="20">
+          E-mail:
+          <a href="mailto:santoantoniomatriz@hotmail.com">santoantoniomatriz@hotmail.com</a>
         </div>
         <div class="contact-item">
           &#128205; Endereço:
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Brasil%2C%20n%C2%B0%20322%2C%20Bairro%20Santo%20Ant%C3%B4nio%2C%20Timon%20-%20MA"
-             target="_blank" rel="noopener noreferrer">Av. Brasil, nº 322, Bairro Santo Antônio, Timon - MA</a>
+             target="_blank" rel="noopener noreferrer">Av. Brasil, nº 322, Bairro Santo Antônio, Timon - MA — CEP 65630-330</a>
         </div>
         <div class="contact-item">&#128337; Horário: Terça-feira a domingo, das 15h às 20h</div>
-
-        <div class="social-block">
-          <p class="social-title">Acompanhe a paróquia</p>
-          <div class="social-links">
-            <a class="social-link" href="https://www.instagram.com/psa_timon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Paróquia Santo Antônio (abre em nova aba)">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-                <path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2m0-2.2C8.7 0 8.3 0 7 .1 5.7.2 4.8.4 4 .7c-.8.3-1.5.8-2.2 1.4C1.1 2.8.7 3.5.4 4.3.1 5.1-.1 6 .0 7.3-.1 8.6 0 9 0 12s0 3.4.1 4.7c.1 1.3.3 2.2.6 3 .3.8.8 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6C8.6 24 9 24 12 24s3.4 0 4.7-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.8 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-4.7s0-3.4-.1-4.7c-.1-1.3-.3-2.2-.6-3-.3-.8-.8-1.5-1.4-2.2C21.2 1.1 20.5.7 19.7.4 18.9.1 18-.1 16.7 0 15.4-.1 15 0 12 0z"/>
-                <path fill="currentColor" d="M12 5.8A6.2 6.2 0 1 0 18.2 12 6.2 6.2 0 0 0 12 5.8zm0 10.2A4 4 0 1 1 16 12a4 4 0 0 1-4 4z"/>
-                <circle fill="currentColor" cx="18.4" cy="5.6" r="1.4"/>
-              </svg>
-              <span>Instagram</span>
-            </a>
-            <a class="social-link" href="https://www.facebook.com/psatimon" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Paróquia Santo Antônio (abre em nova aba)">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-                <path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/>
-              </svg>
-              <span>Facebook</span>
-            </a>
-          </div>
-        </div>
 
         <div style="margin-top:25px;padding:20px;background:var(--pergaminho);border-radius:16px;border:1px solid var(--borda);">
           <p style="font-style:italic;color:var(--marrom-escuro);font-size:0.95rem;">
@@ -492,37 +478,43 @@
           </p>
         </div>
       </div>
-      <div class="recados-form">
-        <form id="recadoForm" aria-describedby="formUnavailable">
-          <div class="form-group">
-            <label for="nome">Nome</label>
-            <input type="text" id="nome" name="nome" placeholder="Seu nome" required disabled>
-          </div>
-          <div class="form-group">
-            <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" placeholder="seu@email.com" required disabled>
-          </div>
-          <div class="form-group">
-            <label for="assunto">Assunto</label>
-            <select id="assunto" name="assunto" required disabled>
-              <option value="">Selecione</option>
-              <option>Pedido de Oração</option>
-              <option>Agendamento (Batizado/Casamento)</option>
-              <option>Sugestão</option>
-              <option>Dúvida</option>
-              <option>Outro</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="mensagem">Mensagem</label>
-            <textarea id="mensagem" name="mensagem" placeholder="Escreva sua mensagem..." required disabled></textarea>
-          </div>
-          <button type="submit" class="btn-submit" disabled>Enviar Recado</button>
-          <p class="form-unavailable" id="formUnavailable" role="status">
-            Envio de recados temporariamente indisponível.
-          </p>
-        </form>
-      </div>
+      <section class="links-uteis" id="links-uteis" aria-labelledby="linksUteisTitulo">
+        <h3 id="linksUteisTitulo">Links Úteis</h3>
+        <ul class="links-uteis-lista">
+          <li>
+            <a class="link-util" href="https://www.cnbb.org.br/liturgia-diaria/" target="_blank" rel="noopener noreferrer"
+               aria-label="Liturgia Diária — CNBB (abre em nova aba)">
+              <img class="link-util-logo" src="img/links/liturgia.svg" alt="" width="32" height="32">
+              <span class="link-util-texto">Liturgia Diária — CNBB</span>
+              <span class="link-util-seta" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a class="link-util" href="https://www.vaticannews.va/pt.html" target="_blank" rel="noopener noreferrer"
+               aria-label="Notícias do Vaticano (abre em nova aba)">
+              <img class="link-util-logo link-util-logo--vatican" src="img/links/vatican-news.webp" alt="" width="189" height="70">
+              <span class="link-util-texto">Notícias do Vaticano</span>
+              <span class="link-util-seta" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a class="link-util" href="https://www.instagram.com/psa_timon/" target="_blank" rel="noopener noreferrer"
+               aria-label="Instagram da Paróquia, @psa_timon (abre em nova aba)">
+              <img class="link-util-logo" src="img/links/instagram.svg" alt="" width="32" height="32">
+              <span class="link-util-texto">@psa_timon</span>
+              <span class="link-util-seta" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a class="link-util" href="https://www.facebook.com/psatimon" target="_blank" rel="noopener noreferrer"
+               aria-label="Facebook da Paróquia, @psatimon (abre em nova aba)">
+              <img class="link-util-logo" src="img/links/facebook.svg" alt="" width="32" height="32">
+              <span class="link-util-texto">@psattimon</span>
+              <span class="link-util-seta" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+        </ul>
+      </section>
     </div>
   </div>
 </section>
@@ -532,7 +524,7 @@
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalPastoraisTitulo" tabindex="-1">
     <div class="modal-head">
       <img class="modal-logo" src="img/identidade/brasao-paroquia-transparente.png" alt="Brasão da Paróquia Santo Antônio de Timon">
-      <img class="modal-logo" src="img/identidade/logomarca-paroquia-transparente.png" alt="Logomarca da Paróquia Santo Antônio de Timon — Diocese de Camas Ma">
+      <img class="modal-logo" src="img/identidade/logomarca-paroquia-transparente.png" alt="Logomarca da Paróquia Santo Antônio de Timon — Diocese de Caxias do Maranhão">
     </div>
     <h2 id="modalPastoraisTitulo">Estas são nossas Pastorais e Movimentos</h2>
     <p class="modal-lead">Peça informações com a Secretaria da Paróquia, faça uma visita e venha fazer parte da nossa família paroquial.</p>
@@ -562,7 +554,7 @@
   </div>
 </div>
 
-<footer id="contato">
+<footer>
   <div class="container">
     <p>Paróquia Santo Antônio &copy; 2026 — Todos os direitos reservados</p>
     <p>"Cada um ponha à disposição dos outros, o dom que recebeu." - <strong>1 Pd 4, 10</strong></p>
@@ -608,12 +600,17 @@
   const menuToggle = document.getElementById('menuToggle');
   const navMenu = document.getElementById('navMenu');
 
+  function setMenuOpen(open) {
+    navMenu.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+  }
+
   menuToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('open');
+    setMenuOpen(!navMenu.classList.contains('open'));
   });
 
   navMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navMenu.classList.remove('open'));
+    link.addEventListener('click', () => setMenuOpen(false));
   });
 
   // ===== Modal de Pastorais e Movimentos =====
@@ -627,7 +624,7 @@
     lastFocused = document.activeElement;
     modal.hidden = false;
     document.body.classList.add('modal-open');
-    navMenu.classList.remove('open'); // garante coerência com o menu mobile
+    setMenuOpen(false); // garante coerência com o menu mobile
     modalPanel.focus();
   }
 
@@ -680,10 +677,6 @@
   const header = document.getElementById('header');
   window.addEventListener('scroll', () => {
     header.classList.toggle('scrolled', window.scrollY > 50);
-  });
-
-  document.getElementById('recadoForm').addEventListener('submit', function(e) {
-    e.preventDefault();
   });
 </script>
 
