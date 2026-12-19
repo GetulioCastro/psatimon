@@ -714,33 +714,65 @@
       text-transform: uppercase;
     }
 
-    .palavra-text {
+    .palavra-identificacao {
       color: var(--marrom-medio);
-      line-height: 1.8;
-      margin: 18px 0 22px;
-      font-style: italic;
+      line-height: 1.7;
+      margin: 16px 0 18px;
+      font-size: 0.98rem;
     }
 
-    .palavra-meta {
-      display: grid;
-      gap: 10px;
+    .palavra-identificacao strong {
+      color: var(--marrom-escuro);
+      font-size: 1.05rem;
     }
 
-    .palavra-meta div {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .palavra-video {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px var(--sombra);
+    }
+
+    .palavra-video iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .palavra-video-link {
+      margin-top: 14px;
       font-size: 0.9rem;
     }
 
-    .palavra-meta dt {
+    .palavra-video-link a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       color: var(--marrom-escuro);
       font-weight: 600;
-      min-width: 160px;
+      text-decoration: underline;
+      text-decoration-color: var(--dourado);
+      text-underline-offset: 3px;
+      transition: color 0.2s;
     }
 
-    .palavra-meta dd {
-      color: var(--marrom-medio);
+    .palavra-video-link a:hover,
+    .palavra-video-link a:focus-visible {
+      color: var(--dourado);
+    }
+
+    .palavra-video-link-icone {
+      color: var(--dourado);
+      font-size: 0.95rem;
+      line-height: 1;
     }
 
     /* ===== Nossa História Paroquial ===== */
@@ -1346,10 +1378,6 @@
       .acontecimento-media {
         height: 260px;
         padding: 14px;
-      }
-
-      .palavra-meta dt {
-        min-width: 100%;
       }
 
       .modal {
