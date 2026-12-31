@@ -511,8 +511,7 @@
         </button>
       </div>
       <div class="galeria-paroquia-controles">
-        <button type="button" class="galeria-paroquia-toggle" id="galeriaParoquiaToggle" aria-pressed="false" aria-label="Pausar apresenta??o">Pausar apresentação</button>
-        <p class="galeria-paroquia-status" aria-live="polite"><span class="galeria-paroquia-atual" id="galeriaParoquiaAtual">1</span> / 40</p>
+        <p class="galeria-paroquia-status" aria-live="polite"><span class="galeria-paroquia-atual" id="galeriaParoquiaAtual">1</span> / <span class="galeria-paroquia-total" id="galeriaParoquiaTotal">40</span></p>
       </div>
     </div>
 
@@ -812,17 +811,13 @@
     const slides = Array.from(root.querySelectorAll('.galeria-paroquia-slide'));
     const prev = root.querySelector('.galeria-paroquia-prev');
     const next = root.querySelector('.galeria-paroquia-next');
-    const toggle = root.querySelector('.galeria-paroquia-toggle');
     const atual = root.querySelector('.galeria-paroquia-atual');
     const total = root.querySelector('.galeria-paroquia-total');
     const viewport = root.querySelector('.galeria-paroquia-viewport');
 
-    if (!track || slides.length === 0 || !prev || !next || !toggle || !atual || !total || !viewport) return;
+    if (!track || slides.length === 0 || !prev || !next || !atual || !total || !viewport) return;
 
     let index = 0;
-    let timer = null;
-    let userPaused = false;
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     total.textContent = String(slides.length);
 
@@ -843,79 +838,21 @@
     function showNext() { goTo(index + 1); }
     function showPrev() { goTo(index - 1); }
 
-    function stopAuto() {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-    }
-
-    function canAuto() {
-      return !userPaused && !reduceMotion && slides.length > 1 && !document.hidden;
-    }
-
-    function startAuto() {
-      stopAuto();
-      if (canAuto()) {
-        timer = setInterval(showNext, 6000);
-      }
-    }
-
-    function syncToggle() {
-      const paused = userPaused || reduceMotion || slides.length <= 1;
-      toggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-      toggle.setAttribute('aria-label', userPaused ? 'Retomar apresentação' : 'Pausar apresentação');
-      toggle.textContent = userPaused ? 'Retomar apresentação' : 'Pausar apresentação';
-      toggle.hidden = slides.length <= 1;
-      if (reduceMotion && slides.length > 1) {
-        toggle.textContent = 'Reprodução automática desativada';
-        toggle.disabled = true;
-        toggle.setAttribute('aria-label', 'Reprodução automática desativada');
-      }
-      prev.hidden = slides.length <= 1;
-      next.hidden = slides.length <= 1;
-    }
-
-    function pauseByUser() {
-      userPaused = true;
-      syncToggle();
-      stopAuto();
-    }
-
-    function resumeByUser() {
-      userPaused = false;
-      syncToggle();
-      startAuto();
-    }
-
     prev.addEventListener('click', function () {
-      pauseByUser();
       showPrev();
     });
 
     next.addEventListener('click', function () {
-      pauseByUser();
       showNext();
-    });
-
-    toggle.addEventListener('click', function () {
-      if (toggle.disabled) return;
-      if (userPaused) {
-        resumeByUser();
-      } else {
-        pauseByUser();
-      }
     });
 
     root.addEventListener('keydown', function (e) {
       if (slides.length <= 1) return;
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        pauseByUser();
         showPrev();
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        pauseByUser();
         showNext();
       }
     });
@@ -937,7 +874,6 @@
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
-      pauseByUser();
       if (dx < 0) {
         showNext();
       } else {
@@ -945,27 +881,13 @@
       }
     }, { passive: true });
 
-    root.addEventListener('mouseenter', stopAuto);
-    root.addEventListener('mouseleave', startAuto);
-    root.addEventListener('focusin', stopAuto);
-    root.addEventListener('focusout', function (e) {
-      if (!root.contains(e.relatedTarget)) startAuto();
-    });
-
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) {
-        stopAuto();
-      } else {
-        startAuto();
-      }
-    });
-
     viewport.setAttribute('tabindex', '0');
     viewport.setAttribute('aria-label', 'Carrossel de fotografias da vida paroquial. Use as setas esquerda e direita para navegar.');
 
-    syncToggle();
     update();
-    startAuto();
+    prev.hidden = slides.length <= 1;
+    next.hidden = slides.length <= 1;
+  })();
   })();
 
   const menuToggle = document.getElementById('menuToggle');
